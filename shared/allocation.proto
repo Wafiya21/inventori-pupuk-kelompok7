@@ -1,0 +1,25 @@
+
+syntax = "proto3";
+
+package allocation;
+
+// Layanan untuk validasi alokasi pupuk petani
+service AllocationService {
+  rpc ValidateAllocation (AllocationRequest)
+      returns (AllocationResponse);
+}
+
+// Data permintaan validasi dari Sales Service
+message AllocationRequest {
+  int32 id_petani = 1;
+  int32 id_kios = 2;
+  int32 id_produk = 3;
+  int32 jumlah_pembelian = 4;
+}
+
+// Hasil validasi dari Allocation Service
+message AllocationResponse {
+  bool valid = 1;
+  int32 sisa_alokasi = 2;
+  string message = 3;
+}
